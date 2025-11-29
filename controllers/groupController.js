@@ -194,6 +194,10 @@ const settleGroup = async (req, res) => {
     // Create notification/activity
     // ...
 
+    // Emit socket event
+    const io = req.app.get("io");
+    io.to(req.params.id).emit("group_settled", group);
+
     res.json({ message: "Group settled and archived", group });
 };
 
